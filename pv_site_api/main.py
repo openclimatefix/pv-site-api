@@ -4,7 +4,7 @@ import os
 import time
 import uuid
 from contextlib import asynccontextmanager
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional, Union
 
 import grpc
@@ -752,6 +752,8 @@ def get_pv_forecast_many_sites(
         start_utc = datetime.fromisoformat(start_utc)
     if end_utc is not None:
         end_utc = datetime.fromisoformat(end_utc)
+        if end_utc.tzinfo is None:
+            end_utc = end_utc.replace(tzinfo=timezone.utc)
 
     if start_utc is None:
         start_utc = get_yesterday_midnight()

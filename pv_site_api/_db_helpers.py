@@ -246,7 +246,7 @@ def get_forecasts_by_sites(
 
     logger.info(f"Getting forecast for {len(site_uuids)} sites")
 
-    end_utc_past = dt.datetime.utcnow()
+    end_utc_past = dt.datetime.now(dt.timezone.utc)
     if (end_utc is not None) and (end_utc < end_utc_past):
         end_utc_past = end_utc
 

@@ -169,6 +169,15 @@ def test_get_forecast_many_sites_late_forecast_end(db_session, client, forecast_
     assert len(forecasts[0].forecast_values) == 9
 
 
+def test_get_forecast_many_sites_end_utc_with_timezone(db_session, client, forecast_values, sites):
+    """end_utc with a timezone offset should not fail"""
+    site_uuids_str = ",".join(str(s.location_uuid) for s in sites)
+    end_utc = (datetime.utcnow() - timedelta(minutes=5)).isoformat() + "%2B00:00"
+
+    resp = client.get(f"/sites/pv_forecast?site_uuids={site_uuids_str}&end_utc={end_utc}")
+    assert resp.status_code == 200
+
+
 def test_get_forecast_many_sites_late_forecast_one_day_compact(
     db_session, client, forecast_values, sites
 ):
