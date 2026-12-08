@@ -133,6 +133,7 @@ class DataPlatformClient:
                 observer_name=observer_name,
                 values=observation_values,
             )
+            logger.info(f"CreateObservationsRequest req is {req}")
 
             await self.stub.CreateObservations(req)
 
